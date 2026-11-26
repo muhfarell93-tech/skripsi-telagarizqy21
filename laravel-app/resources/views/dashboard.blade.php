@@ -6,30 +6,30 @@
 <div class="space-y-6">
 
   <!-- Welcome Banner -->
-  <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl shadow-blue-500/10 relative overflow-hidden transition-all duration-300">
+  <div class="bg-gradient-to-r from-blue-600 via-indigo-600 to-indigo-700 rounded-3xl p-6 sm:p-9 text-white shadow-xl shadow-blue-500/10 relative overflow-hidden transition-all duration-300">
     <div class="relative z-10 max-w-3xl">
-      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-md mb-3 border border-white/20">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-white/20 backdrop-blur-md mb-3.5 border border-white/25">
         <i class="fa-solid fa-store"></i> Peternakan &amp; Olahan Susu Telaga Rizqy 21 Metro
       </span>
-      <h1 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+      <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-normal leading-snug">
         Selamat Datang di Dasbor Keuangan, {{ auth()->user()->name ?? 'Administrator' }}!
       </h1>
-      <p class="text-xs sm:text-sm text-blue-100 mt-2 leading-relaxed">
+      <p class="text-sm sm:text-base text-blue-50 mt-3 leading-relaxed max-w-2xl font-normal">
         Sistem Informasi Pengolahan Data Transaksi Keuangan berjalan aktif secara otomatis menghubungkan kasir POS, pembayaran QRIS online, pencatatan beban operasional, serta monitoring laba rugi.
       </p>
       
       <!-- Quick Action Buttons -->
-      <div class="mt-6 flex flex-wrap gap-2.5">
-        <a href="{{ route('pos.index') }}" class="btn-interactive btn-ripple px-4 py-2.5 bg-white text-blue-700 hover:bg-blue-50 font-bold rounded-xl text-xs transition-all shadow-md flex items-center gap-2">
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="{{ route('pos.index') }}" class="btn-interactive btn-ripple px-4.5 py-3 bg-white text-blue-700 hover:bg-blue-50 font-bold rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center gap-2">
           <i class="fa-solid fa-cash-register"></i> Buka Kasir POS
         </a>
-        <a href="{{ route('pemasukan.index') }}" class="btn-interactive btn-ripple px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center gap-2">
+        <a href="{{ route('pemasukan.index') }}" class="btn-interactive btn-ripple px-4.5 py-3 bg-emerald-500 hover:bg-emerald-600 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center gap-2">
           <i class="fa-solid fa-plus"></i> Catat Pemasukan
         </a>
-        <a href="{{ route('pengeluaran.index') }}" class="btn-interactive btn-ripple px-4 py-2.5 bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl text-xs transition-all shadow-md flex items-center gap-2">
+        <a href="{{ route('pengeluaran.index') }}" class="btn-interactive btn-ripple px-4.5 py-3 bg-red-500 hover:bg-red-600 text-white font-bold rounded-xl text-xs sm:text-sm transition-all shadow-md flex items-center gap-2">
           <i class="fa-solid fa-arrow-down"></i> Catat Pengeluaran
         </a>
-        <a href="{{ route('laporan.index') }}" class="btn-interactive btn-ripple px-4 py-2.5 bg-white/20 hover:bg-white/30 text-white font-bold rounded-xl text-xs backdrop-blur-md transition-all flex items-center gap-2 border border-white/20">
+        <a href="{{ route('laporan.index') }}" class="btn-interactive btn-ripple px-4.5 py-3 bg-white/20 hover:bg-white/30 text-white font-bold rounded-xl text-xs sm:text-sm backdrop-blur-md transition-all flex items-center gap-2 border border-white/25">
           <i class="fa-solid fa-file-invoice-dollar"></i> Laporan Keuangan
         </a>
       </div>
@@ -41,91 +41,91 @@
 
   <!-- SECTION 1: RINGKASAN METRIK KEUANGAN UTAMA (7 METRIK OTOMATIS DARI DATABASE) -->
   <div>
-    <div class="flex items-center justify-between mb-3 px-1">
-      <h2 class="text-xs font-extrabold uppercase tracking-widest text-slate-400 flex items-center gap-1.5">
+    <div class="flex items-center justify-between mb-3.5 px-1">
+      <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
         <i class="fa-solid fa-chart-simple text-blue-600"></i> Ringkasan Finansial Otomatis
       </h2>
-      <span class="text-[11px] text-slate-400 font-semibold">
+      <span class="text-xs text-slate-400 font-medium">
         Sinkronisasi Real-Time Basis Data
       </span>
     </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4.5">
       
       <!-- 1. Total Pemasukan -->
-      <div class="stat-card stat-card-emerald bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card stat-card-emerald bg-white p-5.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Total Pemasukan</span>
-          <span class="text-xl sm:text-2xl font-black text-emerald-600 mt-1 block tracking-tight"
+          <span class="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider block">Total Pemasukan</span>
+          <span class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1.5 block tracking-tight"
                 data-counter-target="{{ (int)$totalPemasukan }}"
                 data-counter-type="rupiah">
             Rp {{ number_format($totalPemasukan, 0, ',', '.') }}
           </span>
-          <span class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1 font-semibold">
-            <i class="fa-solid fa-circle-check text-emerald-500 text-[10px]"></i>
+          <span class="text-xs text-slate-500 mt-2 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-circle-check text-emerald-500 text-xs"></i>
             <span>Penjualan Kasir + Kas Masuk</span>
           </span>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl stat-icon shadow-sm">
+        <div class="w-13 h-13 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-2xl stat-icon shadow-sm">
           <i class="fa-solid fa-arrow-trend-up"></i>
         </div>
       </div>
 
       <!-- 2. Total Pengeluaran -->
-      <div class="stat-card stat-card-red bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card stat-card-red bg-white p-5.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Total Pengeluaran</span>
-          <span class="text-xl sm:text-2xl font-black text-red-600 mt-1 block tracking-tight"
+          <span class="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider block">Total Pengeluaran</span>
+          <span class="text-2xl sm:text-3xl font-extrabold text-red-600 mt-1.5 block tracking-tight"
                 data-counter-target="{{ (int)$totalPengeluaran }}"
                 data-counter-type="rupiah">
             Rp {{ number_format($totalPengeluaran, 0, ',', '.') }}
           </span>
-          <span class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1 font-semibold">
-            <i class="fa-solid fa-arrow-trend-down text-red-500 text-[10px]"></i>
+          <span class="text-xs text-slate-500 mt-2 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-arrow-trend-down text-red-500 text-xs"></i>
             <span>Beban Operasional Peternakan</span>
           </span>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-xl stat-icon shadow-sm">
+        <div class="w-13 h-13 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center text-2xl stat-icon shadow-sm">
           <i class="fa-solid fa-wallet"></i>
         </div>
       </div>
 
       <!-- 3. Total Saldo Keuangan -->
-      <div class="stat-card stat-card-blue bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card stat-card-blue bg-white p-5.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Total Saldo Keuangan</span>
-          <span class="text-xl sm:text-2xl font-black text-blue-600 mt-1 block tracking-tight"
+          <span class="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider block">Total Saldo Keuangan</span>
+          <span class="text-2xl sm:text-3xl font-extrabold text-blue-600 mt-1.5 block tracking-tight"
                 data-counter-target="{{ (int)$saldoKeuangan }}"
                 data-counter-type="rupiah">
             Rp {{ number_format($saldoKeuangan, 0, ',', '.') }}
           </span>
-          <span class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-1 font-semibold">
-            <i class="fa-solid fa-scale-balanced text-blue-500 text-[10px]"></i>
+          <span class="text-xs text-slate-500 mt-2 flex items-center gap-1.5 font-medium">
+            <i class="fa-solid fa-scale-balanced text-blue-500 text-xs"></i>
             <span>Pemasukan &minus; Pengeluaran Kas</span>
           </span>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-xl stat-icon shadow-sm">
+        <div class="w-13 h-13 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center text-2xl stat-icon shadow-sm">
           <i class="fa-solid fa-coins"></i>
         </div>
       </div>
 
       <!-- 4. Total Transaksi & Status Lunas/Pending -->
-      <div class="stat-card stat-card-purple bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="stat-card stat-card-purple bg-white p-5.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
         <div>
-          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Total Transaksi</span>
-          <span class="text-xl sm:text-2xl font-black text-purple-700 mt-1 block tracking-tight"
+          <span class="text-xs sm:text-[13px] font-bold text-slate-500 uppercase tracking-wider block">Total Transaksi</span>
+          <span class="text-2xl sm:text-3xl font-extrabold text-purple-700 mt-1.5 block tracking-tight"
                 data-counter-target="{{ (int)$totalTransaksi }}"
                 data-counter-type="number"
                 data-counter-suffix=" Transaksi">
             {{ $totalTransaksi }} Transaksi
           </span>
-          <div class="text-[11px] text-slate-500 mt-1.5 flex items-center gap-2 font-semibold">
+          <div class="text-xs text-slate-500 mt-2 flex items-center gap-2 font-medium">
             <span class="text-emerald-600 font-bold"><i class="fa-solid fa-check"></i> {{ $totalTransaksiLunas }} Lunas</span>
             <span>&bull;</span>
             <span class="text-amber-600 font-bold"><i class="fa-regular fa-clock"></i> {{ $totalPending }} Pending</span>
           </div>
         </div>
-        <div class="w-12 h-12 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl stat-icon shadow-sm">
+        <div class="w-13 h-13 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center text-2xl stat-icon shadow-sm">
           <i class="fa-solid fa-receipt"></i>
         </div>
       </div>
@@ -134,48 +134,48 @@
   </div>
 
   <!-- SECTION 2: METRIK PRODUK & STATUS TRANSAKSI CEPAT -->
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4.5">
     
     <!-- Jumlah Produk Aktif -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base font-bold">
+    <div class="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg font-bold">
           <i class="fa-solid fa-boxes-stacked"></i>
         </div>
         <div>
-          <span class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Jumlah Produk Aktif</span>
-          <h3 class="text-base font-black text-slate-900 mt-0.5">{{ $totalProduk }} Varian Susu</h3>
+          <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Jumlah Produk Aktif</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5">{{ $totalProduk }} Varian Susu</h3>
         </div>
       </div>
-      <a href="{{ route('produk.index') }}" class="text-xs font-bold text-blue-600 hover:underline">Kelola &rarr;</a>
+      <a href="{{ route('produk.index') }}" class="text-xs sm:text-sm font-bold text-blue-600 hover:underline">Kelola &rarr;</a>
     </div>
 
     <!-- Transaksi Berhasil -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base font-bold">
+    <div class="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg font-bold">
           <i class="fa-solid fa-circle-check"></i>
         </div>
         <div>
-          <span class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Transaksi Berhasil</span>
-          <h3 class="text-base font-black text-emerald-600 mt-0.5">{{ $totalTransaksiLunas }} Lunas Sah</h3>
+          <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Transaksi Berhasil</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-emerald-600 mt-0.5">{{ $totalTransaksiLunas }} Lunas Sah</h3>
         </div>
       </div>
-      <span class="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded-full">100% Valid</span>
+      <span class="px-3 py-1 bg-emerald-100 text-emerald-800 text-xs font-bold rounded-full">100% Valid</span>
     </div>
 
     <!-- Transaksi Pending (Menunggu) -->
-    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base font-bold">
+    <div class="bg-white p-4.5 rounded-2xl border border-slate-200/80 shadow-sm flex items-center justify-between">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-lg font-bold">
           <i class="fa-solid fa-hourglass-half"></i>
         </div>
         <div>
-          <span class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Transaksi Pending</span>
-          <h3 class="text-base font-black text-amber-600 mt-0.5">{{ $totalPending }} Menunggu</h3>
+          <span class="text-xs font-bold uppercase text-slate-400 tracking-wider">Transaksi Pending</span>
+          <h3 class="text-base sm:text-lg font-extrabold text-amber-600 mt-0.5">{{ $totalPending }} Menunggu</h3>
         </div>
       </div>
-      <span class="px-2.5 py-0.5 bg-amber-100 text-amber-800 text-[10px] font-bold rounded-full">Menunggu QRIS</span>
+      <span class="px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full">Menunggu QRIS</span>
     </div>
 
   </div>
@@ -279,64 +279,64 @@
       </div>
 
       <div class="overflow-x-auto">
-        <table class="table-interactive w-full text-left text-xs text-slate-700">
-          <thead class="bg-slate-50 uppercase text-[10px] text-slate-400 font-bold border-b border-slate-100">
+        <table class="table-interactive w-full text-left text-sm text-slate-700">
+          <thead class="bg-slate-50 uppercase text-xs text-slate-500 font-bold border-b border-slate-100">
             <tr>
-              <th class="px-5 py-3">No. Invoice &amp; Pembeli</th>
-              <th class="px-4 py-3">Kasir</th>
-              <th class="px-4 py-3">Metode Bayar</th>
-              <th class="px-4 py-3 text-right">Total Belanja</th>
-              <th class="px-4 py-3 text-center">Status</th>
-              <th class="px-5 py-3 text-right">Aksi</th>
+              <th class="px-5 py-3.5">No. Invoice &amp; Pembeli</th>
+              <th class="px-4 py-3.5">Kasir</th>
+              <th class="px-4 py-3.5">Metode Bayar</th>
+              <th class="px-4 py-3.5 text-right">Total Belanja</th>
+              <th class="px-4 py-3.5 text-center">Status</th>
+              <th class="px-5 py-3.5 text-right">Aksi</th>
             </tr>
           </thead>
-          <tbody class="divide-y divide-slate-100">
+          <tbody class="divide-y divide-slate-100 text-sm">
             @forelse($transaksiTerbaru as $trx)
               <tr>
-                <td class="px-5 py-3.5">
-                  <div class="font-bold text-slate-900">{{ $trx->kode_invoice }}</div>
+                <td class="px-5 py-4">
+                  <div class="font-bold text-slate-900 text-sm">{{ $trx->kode_invoice }}</div>
                   @if($trx->catatan)
-                    <div class="text-[11px] text-blue-600 font-medium flex items-center gap-1 mt-0.5">
-                      <i class="fa-solid fa-user text-[10px]"></i> {{ $trx->catatan }}
+                    <div class="text-xs text-blue-600 font-medium flex items-center gap-1.5 mt-1">
+                      <i class="fa-solid fa-user text-[11px]"></i> {{ $trx->catatan }}
                     </div>
                   @endif
                 </td>
-                <td class="px-4 py-3.5 text-slate-600 font-medium">{{ $trx->user->name ?? 'Kasir' }}</td>
-                <td class="px-4 py-3.5">
-                  <span class="inline-flex items-center gap-1 uppercase font-bold text-[10px] px-2 py-0.5 rounded {{ $trx->metode_pembayaran === 'qris' ? 'bg-purple-100 text-purple-800' : ($trx->metode_pembayaran === 'transfer' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-800') }}">
+                <td class="px-4 py-4 text-slate-600 font-medium">{{ $trx->user->name ?? 'Kasir' }}</td>
+                <td class="px-4 py-4">
+                  <span class="inline-flex items-center gap-1.5 uppercase font-bold text-xs px-2.5 py-1 rounded-lg {{ $trx->metode_pembayaran === 'qris' ? 'bg-purple-100 text-purple-800' : ($trx->metode_pembayaran === 'transfer' ? 'bg-blue-100 text-blue-800' : 'bg-slate-100 text-slate-800') }}">
                     @if($trx->metode_pembayaran === 'qris')
-                      <i class="fa-solid fa-qrcode text-[9px]"></i>
+                      <i class="fa-solid fa-qrcode text-xs"></i>
                     @elseif($trx->metode_pembayaran === 'transfer')
-                      <i class="fa-solid fa-building-columns text-[9px]"></i>
+                      <i class="fa-solid fa-building-columns text-xs"></i>
                     @else
-                      <i class="fa-solid fa-money-bill text-[9px]"></i>
+                      <i class="fa-solid fa-money-bill text-xs"></i>
                     @endif
                     {{ $trx->metode_pembayaran }}
                   </span>
                 </td>
-                <td class="px-4 py-3.5 text-right font-black text-slate-900">
+                <td class="px-4 py-4 text-right font-extrabold text-slate-900 text-sm sm:text-base">
                   Rp {{ number_format($trx->total_harga, 0, ',', '.') }}
                 </td>
-                <td class="px-4 py-3.5 text-center">
+                <td class="px-4 py-4 text-center">
                   @if($trx->status_pembayaran === 'lunas')
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
                       <i class="fa-solid fa-circle-check"></i> LUNAS
                     </span>
                   @else
-                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
                       <i class="fa-regular fa-clock"></i> PENDING
                     </span>
                   @endif
                 </td>
-                <td class="px-5 py-3.5 text-right">
-                  <a href="{{ route('transaksi.show', $trx->id) }}" class="btn-interactive px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs inline-flex items-center gap-1 transition">
-                    <i class="fa-solid fa-receipt text-[11px]"></i> Struk
+                <td class="px-5 py-4 text-right">
+                  <a href="{{ route('transaksi.show', $trx->id) }}" class="btn-interactive px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-xs inline-flex items-center gap-1.5 transition shadow-2xs">
+                    <i class="fa-solid fa-receipt text-xs"></i> Struk
                   </a>
                 </td>
               </tr>
             @empty
               <tr>
-                <td colspan="6" class="px-6 py-8 text-center text-slate-400">Belum ada transaksi tercatat.</td>
+                <td colspan="6" class="px-6 py-8 text-center text-slate-400 text-sm">Belum ada transaksi tercatat.</td>
               </tr>
             @endforelse
           </tbody>
@@ -350,36 +350,36 @@
       <!-- Informasi Aktivitas Pengguna (Audit Trail) -->
       <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-sm font-bold shadow-sm">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base font-bold shadow-sm">
               <i class="fa-solid fa-user-clock"></i>
             </div>
             <div>
-              <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">Aktivitas Pengguna</h3>
-              <p class="text-[11px] text-slate-400">Jejak audit staf &amp; kasir</p>
+              <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Aktivitas Pengguna</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Jejak audit staf &amp; kasir</p>
             </div>
           </div>
-          <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Live Log</span>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Live Log</span>
         </div>
 
         <div class="space-y-3">
           @forelse($aktivitasTerbaru as $activity)
-            <div class="flex items-start gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
-              <div class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 text-xs font-bold mt-0.5">
-                <i class="fa-solid fa-bolt text-[11px]"></i>
+            <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100 text-xs sm:text-sm">
+              <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center flex-shrink-0 text-sm font-bold mt-0.5">
+                <i class="fa-solid fa-bolt text-xs"></i>
               </div>
               <div class="flex-1 min-w-0">
-                <div class="font-bold text-slate-900 truncate">{{ $activity->user->name ?? 'Pengguna' }}</div>
-                <div class="text-[11px] text-slate-600 leading-snug">{{ $activity->deskripsi }}</div>
-                <div class="text-[10px] text-slate-400 mt-0.5 flex items-center gap-1">
-                  <span>{{ $activity->modul }}</span>
+                <div class="font-bold text-slate-900 truncate text-sm">{{ $activity->user->name ?? 'Pengguna' }}</div>
+                <div class="text-xs text-slate-600 leading-relaxed mt-0.5">{{ $activity->deskripsi }}</div>
+                <div class="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                  <span class="font-semibold text-slate-500">{{ $activity->modul }}</span>
                   <span>&bull;</span>
                   <span>{{ $activity->waktu->diffForHumans() }}</span>
                 </div>
               </div>
             </div>
           @empty
-            <div class="p-4 text-center text-xs text-slate-400">
+            <div class="p-4 text-center text-xs sm:text-sm text-slate-400">
               Belum ada aktivitas tercatat.
             </div>
           @endforelse
@@ -389,38 +389,38 @@
       <!-- Peringatan Stok Menipis -->
       <section class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-6 space-y-4">
         <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-          <div class="flex items-center gap-2 text-amber-600">
-            <div class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-sm font-bold shadow-sm">
+          <div class="flex items-center gap-2.5 text-amber-600">
+            <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center text-base font-bold shadow-sm">
               <i class="fa-solid fa-triangle-exclamation"></i>
             </div>
-            <h3 class="text-sm font-black text-slate-900 uppercase tracking-wider">Peringatan Stok</h3>
+            <h3 class="text-sm font-extrabold text-slate-900 uppercase tracking-wider">Peringatan Stok</h3>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold {{ $stokMenipis->count() > 0 ? 'bg-red-100 text-red-800 animate-pulse' : 'bg-emerald-100 text-emerald-800' }}">
+          <span class="px-3 py-1 rounded-full text-xs font-bold {{ $stokMenipis->count() > 0 ? 'bg-red-100 text-red-800 animate-pulse' : 'bg-emerald-100 text-emerald-800' }}">
             {{ $stokMenipis->count() }} Menipis
           </span>
         </div>
 
         <div class="space-y-2.5">
           @forelse($stokMenipis as $item)
-            <div class="p-3 bg-red-50/60 border border-red-200/80 rounded-2xl flex items-center justify-between">
+            <div class="p-3.5 bg-red-50/60 border border-red-200/80 rounded-2xl flex items-center justify-between">
               <div>
-                <div class="text-xs font-bold text-slate-900">{{ $item->nama_produk }}</div>
-                <div class="text-[10px] text-slate-500">Batas Min: {{ $item->stok_minimum }} {{ $item->satuan }}</div>
+                <div class="text-sm font-bold text-slate-900">{{ $item->nama_produk }}</div>
+                <div class="text-xs text-slate-500 mt-0.5">Batas Min: {{ $item->stok_minimum }} {{ $item->satuan }}</div>
               </div>
               <div class="text-right">
-                <span class="text-sm font-black text-red-600">{{ $item->stok }}</span>
-                <span class="text-[10px] text-slate-400 block font-semibold">{{ $item->satuan }}</span>
+                <span class="text-base font-black text-red-600">{{ $item->stok }}</span>
+                <span class="text-xs text-slate-500 block font-semibold">{{ $item->satuan }}</span>
               </div>
             </div>
           @empty
-            <div class="py-4 text-center text-xs text-emerald-600 font-semibold">
+            <div class="py-4 text-center text-xs sm:text-sm text-emerald-600 font-semibold">
               <i class="fa-solid fa-circle-check text-emerald-500 mr-1"></i> Semua stok produk dalam batas aman.
             </div>
           @endforelse
         </div>
 
-        <a href="{{ route('produk.index') }}" class="btn-interactive block text-center w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs transition">
-          <i class="fa-solid fa-boxes-stacked mr-1"></i> Buka Katalog &amp; Tambah Stok
+        <a href="{{ route('produk.index') }}" class="btn-interactive block text-center w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl text-xs sm:text-sm transition">
+          <i class="fa-solid fa-boxes-stacked mr-1.5"></i> Buka Katalog &amp; Tambah Stok
         </a>
       </section>
 
