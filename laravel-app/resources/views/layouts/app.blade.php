@@ -28,46 +28,41 @@
   <style>
     /* =========================================================
        GLOBAL TYPOGRAPHY & SPACING SYSTEM - TELAGA RIZQY 21
+       Proporsional untuk Resolusi Laptop (1366x768, 1440x900, 1920x1080)
        ========================================================= */
     * {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: hidden;
+      max-width: 100vw;
     }
 
     body {
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
-      font-size: 15px;
-      line-height: 1.6;
-      letter-spacing: 0.012em;
+      font-size: 14px; /* Teks biasa standar: 14px */
+      line-height: 1.5;
+      letter-spacing: 0.005em;
       color: #1e293b;
+      background-color: #f8fafc;
     }
 
-    /* Penyesuaian agar teks kecil tidak terlalu padat dan tidak kekecilan */
-    .text-\[10px\] {
-      font-size: 0.775rem !important; /* ~12.4px */
-      line-height: 1.45 !important;
-      letter-spacing: 0.035em !important;
-    }
-
-    .text-\[11px\] {
-      font-size: 0.8125rem !important; /* ~13px */
-      line-height: 1.5 !important;
-      letter-spacing: 0.025em !important;
-    }
-
+    /* Penyesuaian tipografi proporsional layar laptop */
     .text-xs {
-      font-size: 0.85rem !important; /* ~13.6px */
-      line-height: 1.5 !important;
-      letter-spacing: 0.015em !important;
+      font-size: 12px !important;
+      line-height: 1.4 !important;
     }
 
     .text-sm {
-      font-size: 0.9375rem !important; /* 15px */
-      line-height: 1.55 !important;
+      font-size: 14px !important; /* Standar: 14px */
+      line-height: 1.5 !important;
     }
 
     .text-base {
-      font-size: 1.025rem !important; /* ~16.4px */
-      line-height: 1.6 !important;
+      font-size: 14px !important; /* Standar: 14px */
+      line-height: 1.5 !important;
     }
 
     /* =========================================================
@@ -513,64 +508,64 @@
   @endphp
 
   <!-- Topbar Navigation -->
-  <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-sm no-print">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 min-h-[70px] flex items-center justify-between gap-4">
+  <nav class="bg-white border-b border-slate-200 sticky top-0 z-40 shadow-xs no-print">
+    <div class="max-w-[1400px] mx-auto px-3 sm:px-6 h-14 sm:h-15 flex items-center justify-between gap-2.5 lg:gap-4">
       
       <!-- Brand Logo -->
-      <a href="{{ route($homeRoute) }}" class="flex items-center space-x-3 group flex-shrink-0">
-        <div class="w-11 h-11 rounded-2xl bg-blue-600 group-hover:bg-blue-700 flex items-center justify-center text-white font-bold shadow-md shadow-blue-500/20 group-hover:scale-105 transition">
-          <i class="fa-solid fa-bottle-droplet text-xl"></i>
+      <a href="{{ route($homeRoute) }}" class="flex items-center space-x-2.5 group flex-shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 group-hover:bg-blue-700 flex items-center justify-center text-white font-bold shadow-sm shadow-blue-500/20 group-hover:scale-105 transition">
+          <i class="fa-solid fa-bottle-droplet text-base"></i>
         </div>
         <div>
-          <span class="text-lg font-extrabold text-slate-900 tracking-normal block leading-tight group-hover:text-blue-600 transition">TELAGA RIZQY 21</span>
-          <span class="text-xs text-blue-600 font-bold uppercase tracking-wider block mt-0.5">Susu Kambing Metro</span>
+          <span class="text-[15px] font-extrabold text-slate-900 tracking-tight block leading-none group-hover:text-blue-600 transition">TELAGA RIZQY 21</span>
+          <span class="text-[10px] text-blue-600 font-bold uppercase tracking-wider block mt-0.5">Susu Kambing Metro</span>
         </div>
       </a>
 
-      <!-- Navigation Links (Desktop) -->
+      <!-- Navigation Links (Desktop) - Ukuran Menu Navigasi Presisi 14px -->
       @if($currentUser)
-        <div class="hidden lg:flex items-center gap-1.5 py-1.5 flex-wrap justify-center">
+        <div class="hidden lg:flex items-center gap-1 xl:gap-1.5 flex-nowrap justify-center">
           @if($currentUser->role === 'admin')
-            <a href="{{ route('dashboard') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+            <a href="{{ route('dashboard') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('dashboard') ? 'bg-blue-50 text-blue-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-chart-pie text-xs"></i> <span>Dashboard</span>
             </a>
-            <a href="{{ route('pos.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('pos.*') ? 'bg-blue-50 text-blue-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-cash-register"></i> <span>Kasir POS</span>
+            <a href="{{ route('pos.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('pos.*') ? 'bg-blue-50 text-blue-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-cash-register text-xs"></i> <span>Kasir POS</span>
             </a>
-            <a href="{{ route('pemasukan.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('pemasukan.*') ? 'bg-emerald-50 text-emerald-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-arrow-trend-up text-emerald-600"></i> <span>Pemasukan</span>
+            <a href="{{ route('pemasukan.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('pemasukan.*') ? 'bg-emerald-50 text-emerald-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-arrow-trend-up text-emerald-600 text-xs"></i> <span>Pemasukan</span>
             </a>
-            <a href="{{ route('pengeluaran.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('pengeluaran.*') ? 'bg-red-50 text-red-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-arrow-trend-down text-red-600"></i> <span>Pengeluaran</span>
+            <a href="{{ route('pengeluaran.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('pengeluaran.*') ? 'bg-red-50 text-red-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-arrow-trend-down text-red-600 text-xs"></i> <span>Pengeluaran</span>
             </a>
-            <a href="{{ route('laporan.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('laporan.*') ? 'bg-blue-50 text-blue-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-file-invoice-dollar"></i> <span>Laporan</span>
+            <a href="{{ route('laporan.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('laporan.*') ? 'bg-blue-50 text-blue-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-file-invoice-dollar text-xs"></i> <span>Laporan</span>
             </a>
-            <a href="{{ route('produk.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('produk.*') ? 'bg-blue-50 text-blue-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-boxes-stacked"></i> <span>Produk</span>
+            <a href="{{ route('produk.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('produk.*') ? 'bg-blue-50 text-blue-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-boxes-stacked text-xs"></i> <span>Produk</span>
             </a>
-            <a href="{{ route('transaksi.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('transaksi.*') ? 'bg-blue-50 text-blue-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-clock-rotate-left"></i> <span>Transaksi</span>
+            <a href="{{ route('transaksi.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('transaksi.*') ? 'bg-blue-50 text-blue-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-clock-rotate-left text-xs"></i> <span>Transaksi</span>
             </a>
-            <a href="{{ route('pembayaran.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('pembayaran.*') ? 'bg-purple-50 text-purple-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-qrcode text-purple-600"></i> <span>QRIS</span>
+            <a href="{{ route('pembayaran.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('pembayaran.*') ? 'bg-purple-50 text-purple-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-qrcode text-purple-600 text-xs"></i> <span>QRIS</span>
             </a>
-            <a href="{{ route('kasir.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('kasir.*') ? 'bg-indigo-50 text-indigo-700 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-users-gear text-indigo-600"></i> <span>Kasir</span>
+            <a href="{{ route('kasir.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('kasir.*') ? 'bg-indigo-50 text-indigo-700 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-users-gear text-indigo-600 text-xs"></i> <span>Kasir</span>
             </a>
-            <a href="{{ route('diagram.index') }}" class="px-3 py-2 rounded-xl text-[13.5px] font-bold transition flex items-center gap-1.5 {{ request()->routeIs('diagram.*') ? 'bg-amber-50 text-amber-900 font-black shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
-              <i class="fa-solid fa-diagram-project text-amber-600"></i> <span>Diagram</span>
+            <a href="{{ route('diagram.index') }}" class="px-2.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-1.5 {{ request()->routeIs('diagram.*') ? 'bg-amber-50 text-amber-900 font-bold shadow-2xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100/80' }}">
+              <i class="fa-solid fa-diagram-project text-amber-600 text-xs"></i> <span>Diagram</span>
             </a>
           @else
             <!-- Kasir Navigation -->
-            <a href="{{ route('pos.index') }}" class="px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 {{ request()->routeIs('pos.*') ? 'bg-blue-600 text-white font-black shadow-sm' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-              <i class="fa-solid fa-cash-register"></i> Mesin Kasir (POS)
+            <a href="{{ route('pos.index') }}" class="px-3.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-2 {{ request()->routeIs('pos.*') ? 'bg-blue-600 text-white font-bold shadow-xs' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+              <i class="fa-solid fa-cash-register text-xs"></i> <span>Mesin Kasir (POS)</span>
             </a>
-            <a href="{{ route('transaksi.index') }}" class="px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 {{ request()->routeIs('transaksi.*') ? 'bg-blue-50 text-blue-700 font-black' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-              <i class="fa-solid fa-clock-rotate-left"></i> Riwayat Transaksi Saya
+            <a href="{{ route('transaksi.index') }}" class="px-3.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-2 {{ request()->routeIs('transaksi.*') ? 'bg-blue-50 text-blue-700 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+              <i class="fa-solid fa-clock-rotate-left text-xs"></i> <span>Riwayat Transaksi Saya</span>
             </a>
-            <a href="{{ route('diagram.index') }}" class="px-4 py-2.5 rounded-xl text-sm font-bold transition flex items-center gap-2 {{ request()->routeIs('diagram.*') ? 'bg-amber-50 text-amber-900 font-black' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
-              <i class="fa-solid fa-diagram-project text-amber-600"></i> Diagram
+            <a href="{{ route('diagram.index') }}" class="px-3.5 py-1.5 rounded-lg text-[14px] font-semibold transition flex items-center gap-2 {{ request()->routeIs('diagram.*') ? 'bg-amber-50 text-amber-900 font-bold' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100' }}">
+              <i class="fa-solid fa-diagram-project text-amber-600 text-xs"></i> <span>Diagram</span>
             </a>
           @endif
         </div>
@@ -579,38 +574,38 @@
       <!-- User Profile, Shortcut Ganti Peran, Mobile Hamburger & Logout -->
       <div class="flex items-center space-x-2 sm:space-x-3 flex-shrink-0">
         @if($currentUser)
-          <!-- Shortcut Cepat Ganti Peran (Admin <-> Kasir) -->
+          <!-- Shortcut Cepat Ganti Peran - Tombol 14px Presisi -->
           @if($currentUser->role === 'kasir')
-            <a href="{{ route('demo.switch-role', 'admin') }}" title="Klik untuk beralih cepat ke akun ADMIN (Buka Laporan & Dashboard)"
-              class="btn-interactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-xs sm:text-sm font-bold transition shadow-sm">
-              <i class="fa-solid fa-crown text-indigo-600"></i>
+            <a href="{{ route('demo.switch-role', 'admin') }}" title="Klik untuk beralih cepat ke akun ADMIN"
+              class="btn-interactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[14px] font-bold transition shadow-xs">
+              <i class="fa-solid fa-crown text-indigo-600 text-xs"></i>
               <span>Ke Admin</span>
             </a>
           @else
-            <a href="{{ route('demo.switch-role', 'kasir') }}" title="Klik untuk beralih cepat ke akun KASIR (Buka Mesin POS)"
-              class="btn-interactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs sm:text-sm font-bold transition shadow-sm">
-              <i class="fa-solid fa-cash-register text-amber-600"></i>
+            <a href="{{ route('demo.switch-role', 'kasir') }}" title="Klik untuk beralih cepat ke akun KASIR"
+              class="btn-interactive inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[14px] font-bold transition shadow-xs">
+              <i class="fa-solid fa-cash-register text-amber-600 text-xs"></i>
               <span>Ke Kasir</span>
             </a>
           @endif
 
           <div class="text-right hidden sm:block">
-            <div class="text-sm font-bold text-slate-900">{{ $currentUser->name }}</div>
-            <div class="text-xs font-semibold text-blue-600 uppercase">{{ $currentUser->role }}</div>
+            <div class="text-[14px] font-bold text-slate-900 leading-tight">{{ $currentUser->name }}</div>
+            <div class="text-[11px] font-semibold text-blue-600 uppercase">{{ $currentUser->role }}</div>
           </div>
           <form method="POST" action="{{ route('logout') }}">
             @csrf
-            <button type="submit" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition btn-interactive" title="Logout">
-              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            <button type="submit" class="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition btn-interactive" title="Logout">
+              <i class="fa-solid fa-arrow-right-from-bracket text-sm"></i>
             </button>
           </form>
 
           <!-- Mobile Hamburger Toggle -->
-          <button type="button" onclick="document.getElementById('mobileNavMenu').classList.toggle('hidden')" class="lg:hidden p-2 text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-xl transition" title="Menu">
+          <button type="button" onclick="document.getElementById('mobileNavMenu').classList.toggle('hidden')" class="lg:hidden p-1.5 text-slate-600 hover:text-blue-600 hover:bg-slate-100 rounded-lg transition" title="Menu">
             <i class="fa-solid fa-bars text-base"></i>
           </button>
         @else
-          <a href="{{ route('login') }}" class="px-4 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 transition">
+          <a href="{{ route('login') }}" class="px-3.5 py-1.5 bg-blue-600 text-white rounded-lg text-[14px] font-bold hover:bg-blue-700 transition">
             Masuk
           </a>
         @endif
@@ -682,21 +677,21 @@
   </nav>
 
   <!-- Flash Notification -->
-  <div class="app-flash-wrap max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 w-full no-print">
+  <div class="app-flash-wrap max-w-[1400px] mx-auto px-3 sm:px-6 pt-3 w-full no-print">
     @if(session('success'))
-      <div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-2xl text-xs font-semibold flex items-center justify-between shadow-sm">
+      <div class="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-[14px] font-semibold flex items-center justify-between shadow-2xs">
         <div class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-emerald-600"></i> {{ session('success') }}</div>
       </div>
     @endif
     @if(session('error'))
-      <div class="p-3 bg-red-50 border border-red-200 text-red-800 rounded-2xl text-xs font-semibold flex items-center justify-between shadow-sm">
+      <div class="p-3 bg-red-50 border border-red-200 text-red-800 rounded-xl text-[14px] font-semibold flex items-center justify-between shadow-2xs">
         <div class="flex items-center gap-2"><i class="fa-solid fa-circle-xmark text-red-600"></i> {{ session('error') }}</div>
       </div>
     @endif
   </div>
 
   <!-- Content Body -->
-  <main class="flex-1 max-w-[1550px] mx-auto px-4 sm:px-6 lg:px-8 py-6 w-full page-enter">
+  <main class="flex-1 max-w-[1400px] mx-auto px-3 sm:px-6 py-4 sm:py-5 w-full page-enter">
     @yield('content')
   </main>
 
