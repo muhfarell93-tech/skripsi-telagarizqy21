@@ -441,9 +441,6 @@
 </div>
 @endsection
 
-</div>
-@endsection
-
 @push('scripts')
 <script>
   document.addEventListener('DOMContentLoaded', function() {
